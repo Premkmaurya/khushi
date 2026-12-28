@@ -1,0 +1,56 @@
+:root {
+  /* Brand & Canvas Colors */
+  --kd-bg-ivory: #fcfaf7;
+  --kd-bg-white: #ffffff;
+  --kd-bg-stone: #ece8e6;
+  --kd-bg-peach: #f7d9c6;
+  --kd-bg-peach-light: #fbe7da;
+  --kd-bg-peach-pale: #fdf0e7;
+
+  /* Ink Hierarchy */
+  --kd-ink-primary: #171717;
+  --kd-ink-charcoal: #12161c;
+  --kd-ink-secondary: #5c5156;
+  --kd-ink-muted: #8a7f83;
+  --kd-ink-on-dark: #ffffff;
+
+  /* Luxury Accents */
+  --kd-accent-vermilion: #b3121d;
+  --kd-accent-terracotta: #b8460f;
+  --kd-accent-marigold: #f39419;
+  --kd-accent-gold: #c99a49;
+  --kd-accent-star: #f7c325;
+
+  /* Hairlines & Surfaces */
+  --kd-border-subtle: rgba(23, 23, 23, 0.12);
+  --kd-border-light: rgba(255, 255, 255, 0.24);
+  --kd-glass-bg: rgba(247, 217, 198, 0.86);
+  --kd-rail-gradient: linear-gradient(180deg, #b9b6b5 0%, #77787a 45%, #4e5154 100%);
+
+  /* Elo-Inspired Warm Editorial Card Gradients */
+  --kd-card-grad-1: radial-gradient(circle at 22% 18%, rgb(176, 64, 18), rgb(46, 13, 4) 86%);
+  --kd-card-grad-2: linear-gradient(48deg, rgb(236, 96, 28) 0%, rgb(250, 150, 56) 100%);
+  --kd-card-grad-3: radial-gradient(circle at 25% 20%, rgb(132, 52, 22), rgb(24, 9, 5) 88%);
+
+  /* Typography */
+  --kd-font-serif: 'EB Garamond', Georgia, serif;
+  --kd-font-sans: 'Open Sans', system-ui, -apple-system, sans-serif;
+  --kd-font-condensed: 'Josefin Sans', system-ui, sans-serif;
+
+  /* Layout & Dimensions */
+  --kd-container-max: 1360px;
+  --kd-nav-height: 74px;
+  --kd-utility-height: 36px;
+
+  /* Radii */
+  --kd-radius-sm: 8px;
+  --kd-radius-md: 16px;
+  --kd-radius-lg: 26px;
+  --kd-radius-pill: 9999px;
+
+  /* Motion Timings */
+  --kd-ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --kd-duration-fast: 0.25s;
+  --kd-duration-med: 0.55s;
+  --kd-duration-slow: 0.9s;
+}

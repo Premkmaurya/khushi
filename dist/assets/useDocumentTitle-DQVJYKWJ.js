@@ -1,0 +1,1 @@
+import{r as n}from"./index-CVvhZQEC.js";function u(m,t){n.useEffect(()=>{if(document.title=m,t){let e=document.querySelector('meta[name="description"]');e||(e=document.createElement("meta"),e.setAttribute("name","description"),document.head.appendChild(e)),e.setAttribute("content",t)}},[m,t])}export{u};
