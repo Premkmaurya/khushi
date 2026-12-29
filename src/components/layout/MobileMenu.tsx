@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Phone, X } from 'lucide-react';
+import { Phone, X } from 'lucide-react';
 import { BUSINESS } from '../../data/business';
 import { WhatsAppButton } from '../ui/WhatsAppButton';
 
@@ -101,22 +101,21 @@ export function MobileMenu({ isOpen, onClose, links, currentPath }: MobileMenuPr
 
         <div className="space-y-4 border-t border-ink/10 pt-6">
           <div className="flex flex-wrap gap-3 text-xs font-medium text-inkMuted">
-            <a
-              href={BUSINESS.customerPortals.onlineAlbum}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/online-album"
+              onClick={onClose}
               className="inline-flex items-center gap-1 hover:text-ink"
             >
-              Online Album <ExternalLink className="h-3 w-3" />
-            </a>
-            <a
-              href={BUSINESS.customerPortals.photoSelection}
-              target="_blank"
-              rel="noopener noreferrer"
+              Online Album
+            </Link>
+            <span>·</span>
+            <Link
+              to="/client-login"
+              onClick={onClose}
               className="inline-flex items-center gap-1 hover:text-ink"
             >
-              Photo Selection <ExternalLink className="h-3 w-3" />
-            </a>
+              Client Login / Photo Selection
+            </Link>
           </div>
 
           <div className="flex flex-col gap-2.5">

@@ -220,15 +220,20 @@ export function Footer() {
                       </a>
                     </li>
                     <li>
-                      <a
-                        href={BUSINESS.customerPortals.onlineAlbum}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Link
+                        to="/online-album"
                         className="inline-flex items-center gap-1 hover:text-vermilion"
                       >
                         <span>Online Album</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/client-login"
+                        className="inline-flex items-center gap-1 hover:text-vermilion"
+                      >
+                        <span>Client Login</span>
+                      </Link>
                     </li>
                     <li>
                       <a

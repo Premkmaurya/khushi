@@ -1,4 +1,5 @@
-import { ExternalLink, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Star } from 'lucide-react';
 import { BUSINESS } from '../../data/business';
 
 export function UtilityBar() {
@@ -19,24 +20,19 @@ export function UtilityBar() {
         </div>
 
         <div className="flex items-center gap-3 sm:gap-4">
-          <a
-            href={BUSINESS.customerPortals.clientLogin}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/client-login"
             className="inline-flex items-center gap-1 text-white/80 transition-colors hover:text-peach"
           >
             <span>Client Login</span>
-          </a>
+          </Link>
           <span aria-hidden="true" className="text-white/30">|</span>
-          <a
-            href={BUSINESS.customerPortals.onlineAlbum}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/online-album"
             className="inline-flex items-center gap-1 font-medium text-peach transition-colors hover:text-white"
           >
             <span>Online Album</span>
-            <ExternalLink className="h-2.5 w-2.5" />
-          </a>
+          </Link>
         </div>
       </div>
     </div>
