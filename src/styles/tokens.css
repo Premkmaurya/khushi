@@ -33,7 +33,9 @@
   --kd-card-grad-3: radial-gradient(circle at 25% 20%, rgb(132, 52, 22), rgb(24, 9, 5) 88%);
 
   /* Typography */
-  --kd-font-serif: 'EB Garamond', Georgia, serif;
+  --kd-font-display: 'Bebas Neue', sans-serif;
+  --kd-font-serif: 'Bebas Neue', sans-serif;
+  --kd-font-script: 'Corinthia', cursive;
   --kd-font-sans: 'Open Sans', system-ui, -apple-system, sans-serif;
   --kd-font-condensed: 'Josefin Sans', system-ui, sans-serif;
 

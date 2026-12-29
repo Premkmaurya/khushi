@@ -11,7 +11,7 @@ export function WeddingFilms() {
   const others = WEDDING_FILMS.slice(1);
 
   return (
-    <section className="bg-[#1b1614] py-16 text-white sm:py-24">
+    <section data-nav-theme="dark" className="bg-[#1b1614] py-16 text-white sm:py-24">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">

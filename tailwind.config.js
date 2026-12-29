@@ -4,7 +4,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"EB Garamond"', 'Georgia', 'serif'],
+        display: ['"Bebas Neue"', 'sans-serif'],
+        serif: ['"Bebas Neue"', 'sans-serif'],
+        script: ['"Corinthia"', 'cursive'],
         sans: ['"Open Sans"', 'system-ui', 'sans-serif'],
         condensed: ['"Josefin Sans"', 'system-ui', 'sans-serif'],
       },

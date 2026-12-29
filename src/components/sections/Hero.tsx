@@ -48,7 +48,7 @@ const HERO_CHAPTERS: HeroChapter[] = [
   },
 ];
 
-const HERO_AUTO_ROTATE_MS = 2000;
+const HERO_AUTO_ROTATE_MS = 3200;
 
 export function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -83,6 +83,38 @@ export function Hero() {
     return () => ctx.revert();
   }, [reducedMotion]);
 
+  // Cinematic slow masked upward text reveal on initial load and every chapter change
+  useEffect(() => {
+    if (reducedMotion || !heroRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.kd-hero-word',
+        { yPercent: 115, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.07,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        },
+      );
+      gsap.fromTo(
+        '.kd-hero-chapter-meta',
+        { y: 12, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          delay: 0.22,
+          ease: 'power2.out',
+          clearProps: 'transform',
+        },
+      );
+    }, heroRef);
+    return () => ctx.revert();
+  }, [activeIndex, reducedMotion]);
+
   const handleQuickCheck = (e: React.FormEvent) => {
     e.preventDefault();
     const url = buildQuickAvailabilityUrl(ceremonyType, weddingDate, cityVenue);
@@ -92,7 +124,10 @@ export function Hero() {
   return (
     <section ref={heroRef} className="relative bg-ivory pb-12 sm:pb-16">
       {/* Krung-inspired full-bleed golden-hour stage */}
-      <div className="relative -mt-[71px] min-h-[86svh] overflow-hidden bg-[#1e1512] pt-[108px] pb-28 sm:pb-32">
+      <div
+        data-nav-theme="dark"
+        className="relative -mt-[71px] min-h-[86svh] overflow-hidden bg-[#1e1512] pt-[108px] pb-28 sm:pb-32"
+      >
         {/* Background photography slot — smooth 2s crossfade */}
         <div className="absolute inset-0">
           {HERO_CHAPTERS.map((chapter, idx) => {
@@ -101,7 +136,7 @@ export function Hero() {
               <div
                 key={chapter.id}
                 aria-hidden={!isActive}
-                className={`absolute inset-0 transition-all duration-700 ease-out ${
+                className={`absolute inset-0 transition-all duration-1000 ease-out ${
                   isActive ? 'opacity-90 scale-100' : 'pointer-events-none opacity-0 scale-105'
                 }`}
               >
@@ -132,18 +167,27 @@ export function Hero() {
 
             <h1
               key={activeChapter.id}
-              className="kd-hero-reveal mt-6 font-serif text-4xl font-medium leading-[1.04] tracking-tight text-white transition-opacity duration-500 sm:text-6xl lg:text-[4.35rem]"
+              className="mt-6 font-display text-5xl font-normal leading-[0.98] tracking-[0.03em] text-white sm:text-7xl lg:text-[5.25rem]"
             >
-              {activeChapter.headlineStart}{' '}
-              <span className="italic font-normal text-peach">
-                {activeChapter.headlineEmphasis}
+              {activeChapter.headlineStart.split(' ').map((word, idx) => (
+                <span
+                  key={`${activeChapter.id}-w-${idx}`}
+                  className="mr-[0.22em] inline-block overflow-hidden align-bottom"
+                >
+                  <span className="kd-hero-word inline-block">{word}</span>
+                </span>
+              ))}
+              <span className="inline-block overflow-hidden align-bottom">
+                <span className="kd-hero-word font-script block text-6xl font-normal leading-[0.9] tracking-normal text-peach sm:inline-block sm:text-7xl lg:text-[5.75rem]">
+                  {activeChapter.headlineEmphasis}
+                </span>
               </span>
             </h1>
 
             {/* Krung-inspired vertical bar + active chapter caption */}
             <div className="kd-hero-reveal mt-6 flex items-start gap-4 border-l-2 border-peach pl-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-peach">
+                <p className="kd-hero-chapter-meta text-xs font-semibold uppercase tracking-[0.2em] text-peach">
                   {activeChapter.label}
                 </p>
                 <p className="mt-1 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
@@ -183,7 +227,7 @@ export function Hero() {
                     <div
                       key={chapter.id}
                       aria-hidden={!isActive}
-                      className={`absolute inset-0 transition-all duration-700 ease-out ${
+                      className={`absolute inset-0 transition-all duration-1000 ease-out ${
                         isActive ? 'opacity-100 scale-100' : 'pointer-events-none opacity-0 scale-105'
                       }`}
                     >

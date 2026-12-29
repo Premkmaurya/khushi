@@ -15,7 +15,12 @@
   }
 
   h1, h2, h3, .font-editorial {
-    font-family: var(--kd-font-serif);
+    font-family: var(--kd-font-display);
+    letter-spacing: 0.025em;
+  }
+
+  .font-script {
+    font-family: var(--kd-font-script);
   }
 }
 

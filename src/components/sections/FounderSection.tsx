@@ -34,6 +34,9 @@ export function FounderSection() {
               <p className="text-sm leading-relaxed text-inkMuted">
                 {BUSINESS.founder.bioPlaceholder}
               </p>
+              <p className="mt-3 font-script text-3xl text-vermilion">
+                {BUSINESS.founder.name}
+              </p>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">

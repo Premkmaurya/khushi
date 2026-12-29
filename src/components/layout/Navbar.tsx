@@ -18,26 +18,49 @@ const NAV_LINKS = [
 export function Navbar() {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [isOverDark, setIsOverDark] = useState(pathname === '/');
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isHome = pathname === '/';
   const isPrintShop = pathname === '/print-shop';
 
   useEffect(() => {
-    const onScroll = () => {
+    const updateNavTheme = () => {
       setScrolled(window.scrollY > 40);
+      // Sample the band where the navbar sits (just below the 36px utility bar)
+      const navSampleY = 72;
+      const darkSections = document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"]');
+      let overDark = false;
+      darkSections.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= navSampleY && rect.bottom >= navSampleY) {
+          overDark = true;
+        }
+      });
+      setIsOverDark(overDark);
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
-  // Krung-inspired sticky frosted-peach transition on scroll
+    updateNavTheme();
+    const rafId = window.requestAnimationFrame(updateNavTheme);
+    window.addEventListener('scroll', updateNavTheme, { passive: true });
+    window.addEventListener('resize', updateNavTheme, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', updateNavTheme);
+      window.removeEventListener('resize', updateNavTheme);
+    };
+  }, [pathname]);
+
+  const useWhiteText = isOverDark && !isPrintShop;
+
+  // Dynamic surface & text contrast: white text on dark sections, dark ink on light sections
   const navSurfaceClass = isPrintShop
     ? 'bg-stone/95 text-charcoal border-b border-ink/10 backdrop-blur-md'
-    : isHome && !scrolled
-      ? 'bg-transparent text-white border-b border-white/20'
-      : 'bg-[#f7d9c6]/90 text-ink border-b border-ink/10 backdrop-blur-md shadow-sm';
+    : useWhiteText
+      ? isHome && !scrolled
+        ? 'bg-transparent text-white border-b border-white/20'
+        : 'bg-[#141110]/80 text-white border-b border-white/15 backdrop-blur-md shadow-sm'
+      : 'bg-[#fcfaf7]/90 text-ink border-b border-ink/10 backdrop-blur-md shadow-sm';
 
   return (
     <header className="sticky top-0 z-40 w-full">
@@ -54,7 +77,7 @@ export function Navbar() {
           >
             <span
               className={`flex h-8 w-8 items-center justify-center rounded-full border text-xs font-semibold tracking-wider transition-colors ${
-                isHome && !scrolled && !isPrintShop
+                useWhiteText
                   ? 'border-white/40 bg-white/10 text-white'
                   : 'border-ink/20 bg-ink text-ivory'
               }`}
@@ -67,7 +90,7 @@ export function Navbar() {
               </span>
               <span
                 className={`text-[9px] font-medium uppercase tracking-[0.26em] ${
-                  isHome && !scrolled && !isPrintShop ? 'text-white/75' : 'text-inkMuted'
+                  useWhiteText ? 'text-white/75' : 'text-inkMuted'
                 }`}
               >
                 Studio · Est. {BUSINESS.establishedYear}
@@ -85,19 +108,19 @@ export function Navbar() {
                   to={item.to}
                   className={`relative text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors ${
                     active
-                      ? isHome && !scrolled && !isPrintShop
+                      ? useWhiteText
                         ? 'text-peach'
                         : 'text-vermilion'
-                      : isHome && !scrolled && !isPrintShop
+                      : useWhiteText
                         ? 'text-white/90 hover:text-white'
-                        : 'text-ink/80 hover:text-ink'
+                        : 'text-ink/85 hover:text-ink'
                   }`}
                 >
                   {item.label}
                   {active && (
                     <span
                       className={`absolute -bottom-1.5 left-0 right-0 h-[1.5px] ${
-                        isHome && !scrolled && !isPrintShop ? 'bg-peach' : 'bg-vermilion'
+                        useWhiteText ? 'bg-peach' : 'bg-vermilion'
                       }`}
                     />
                   )}
@@ -120,7 +143,7 @@ export function Navbar() {
                 }
               }}
               className={`hidden rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-all sm:inline-flex ${
-                isHome && !scrolled && !isPrintShop
+                useWhiteText
                   ? 'bg-white text-ink hover:bg-peach'
                   : 'bg-ink text-white hover:bg-vermilion'
               }`}
@@ -132,7 +155,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMenuOpen(true)}
               className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${
-                isHome && !scrolled && !isPrintShop
+                useWhiteText
                   ? 'border-white/30 text-white hover:bg-white/10'
                   : 'border-ink/20 text-ink hover:bg-ink/5'
               }`}
